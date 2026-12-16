@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -283,4 +283,1476 @@ window.addEventListener("hashchange", route);
 route();
 </script>
 </body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+  <!-- HEAD: page settings, title and styles -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusTrack – Faculty Dashboard</title>
+    <!-- STYLES: all the visual design of the dashboard -->
+    <style>
+      /* Load the Inter font from Google Fonts */
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      /* Theme colors (CSS variables) */
+      :root {
+        --navy: #1f2560;
+        --nb: #3a418a;
+        --ink: #171b4b;
+        --mu: #6a6e8c;
+        --brand: #3d52f0;
+        --line: #e6e8f2;
+        --bg: #f1f2f8;
+      }
+      /* Basic reset and default element styles */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Inter, system-ui, sans-serif;
+        color: #4a4e6d;
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      small {
+        font-size: 13px;
+        color: var(--mu);
+      }
+      /* Page layout: sidebar column + content column */
+      .shell {
+        display: grid;
+        grid-template-columns: 263px 1fr;
+        min-height: 100vh;
+      }
+      /* Sidebar, logo, menu links and live session box */
+      .sb {
+        background: var(--navy);
+        color: #d6d9f7;
+        padding: 30px 24px 18px;
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .logo sup {
+        font-size: 9px;
+        color: #6b73ff;
+        margin-left: -8px;
+      }
+      .lm {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: #6b73ff;
+        display: grid;
+        place-items: center;
+      }
+      .wl {
+        margin: 34px 0 14px;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        font-weight: 600;
+        color: #aab0e6;
+      }
+      .nv {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 14px;
+        height: 48px;
+        border-radius: 10px;
+        font-size: 15px;
+        margin-bottom: 6px;
+        color: #d6d9f7;
+      }
+      .nv:hover {
+        background: #2a3175;
+      }
+      .nv.on {
+        background: var(--brand);
+        color: #fff;
+        font-weight: 500;
+      }
+      .badge {
+        margin-left: auto;
+        background: #4a528f;
+        color: #fff;
+        font-size: 12px;
+        border-radius: 6px;
+        padding: 2px 8px;
+      }
+      .live-box {
+        border: 1px solid var(--nb);
+        background: #252c6b;
+        border-radius: 12px;
+        padding: 16px;
+        margin: auto 0 24px;
+      }
+      .live-box b {
+        display: block;
+        color: #fff;
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+      .live-box span {
+        font-size: 13px;
+        display: block;
+        color: #e4e6fb;
+      }
+      .live-box code {
+        display: block;
+        margin-top: 12px;
+        color: #fff;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+      }
+      .dg {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #22c55e;
+        margin-right: 8px;
+      }
+      .sf {
+        border-top: 1px solid var(--nb);
+        margin-top: 14px;
+        padding-top: 14px;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: #c3c7ea;
+      }
+      /* Top header bar */
+      .top {
+        height: 72px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 32px;
+      }
+      .bc {
+        font-size: 14px;
+        color: var(--mu);
+      }
+      .bc b {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .bc span {
+        margin: 0 6px;
+      }
+      .lv {
+        margin-left: auto;
+        background: #e3f8ec;
+        color: #12804a;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 7px 12px;
+        border-radius: 999px;
+      }
+      .bell {
+        position: relative;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        width: 44px;
+        height: 44px;
+      }
+      .bell i {
+        position: absolute;
+        top: 10px;
+        right: 11px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ef4444;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-left: 1px solid var(--line);
+        padding-left: 20px;
+      }
+      .who b {
+        display: block;
+        font-size: 14px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      /* Round avatar circles (initials) */
+      .av {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+        font-size: 14px;
+        flex: none;
+      }
+      .av.big {
+        width: 46px;
+        height: 46px;
+        background: #ece6dc;
+        color: #4a4e6d;
+      }
+      .av.sm {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+      }
+      /* Page heading (greeting) and date box */
+      .content {
+        padding: 32px 32px 8px;
+      }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .ey {
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        font-weight: 500;
+      }
+      .ey i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--brand);
+        margin-right: 8px;
+      }
+      h1 {
+        font-size: 32px;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        margin-top: 10px;
+      }
+      .hero p {
+        margin-top: 10px;
+        font-size: 15px;
+      }
+      .date {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid #e1e4f0;
+        background: #fff;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      /* Common card and KPI summary cards */
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .pad {
+        padding: 22px;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-top: 28px;
+      }
+      .kpis.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .kpi {
+        padding: 22px;
+      }
+      .kt {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .kic {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+      }
+      .kpi strong {
+        display: block;
+        font-size: 36px;
+        color: var(--ink);
+        margin: 14px 0 4px;
+      }
+      .kpi p {
+        font-size: 13px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #eceef6;
+      }
+      .kpi small {
+        display: block;
+        margin-top: 12px;
+      }
+      .kpi small i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+      /* Classroom section: heading, filter tabs and search box */
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 26px;
+        margin-top: 34px;
+      }
+      .sec {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .sec h2 {
+        font-size: 21px;
+        color: var(--ink);
+      }
+      .chip {
+        background: #e8eaf5;
+        font-size: 12px;
+        padding: 4px 9px;
+        border-radius: 6px;
+      }
+      .sec a {
+        margin-left: auto;
+        color: var(--brand);
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0 16px;
+        flex-wrap: wrap;
+      }
+      .tabs {
+        display: flex;
+        background: #e8eaf5;
+        border-radius: 12px;
+        padding: 4px;
+        gap: 2px;
+      }
+      .tabs button {
+        border: 0;
+        background: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #4a4e6d;
+        min-height: 40px;
+      }
+      .tabs button[aria-selected="true"] {
+        background: #fff;
+        color: var(--brand);
+        font-weight: 500;
+        box-shadow: 0 1px 4px rgba(30, 36, 89, 0.15);
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #fff;
+        border: 1px solid #dcdff0;
+        border-radius: 10px;
+        padding: 0 14px;
+        height: 44px;
+        width: 210px;
+        color: #9aa0b8;
+      }
+      .search input {
+        border: 0;
+        outline: 0;
+        font: inherit;
+        font-size: 14px;
+        width: 100%;
+        color: var(--ink);
+      }
+      .search:focus-within {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(61, 82, 240, 0.14);
+      }
+      /* Student cards: risk label, task, progress ring, status */
+      .sgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .stu {
+        padding: 20px;
+      }
+      .sh {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .sh b {
+        display: block;
+        font-size: 15px;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .sh .lg {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .rk {
+        margin-left: auto;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 11px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .rk i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+      .task {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 18px 0 16px;
+      }
+      .task b {
+        display: block;
+        font-size: 16px;
+        color: var(--ink);
+        font-weight: 500;
+        margin: 5px 0 8px;
+      }
+      .task span {
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--mu);
+      }
+      .ring {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        flex: none;
+      }
+      .ring em {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .msg {
+        border-top: 1px solid #eceef6;
+        padding-top: 14px;
+        font-size: 13px;
+      }
+      .msg i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        margin-right: 10px;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--mu);
+        margin-top: 18px;
+      }
+      .empty {
+        grid-column: 1/-1;
+        padding: 24px;
+        color: var(--mu);
+      }
+      /* Right panel: alerts, doubts and current session */
+      .rail {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .rt {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .rt h3 {
+        font-size: 18px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .hint {
+        font-size: 13px;
+        margin: 8px 0 16px;
+      }
+      .alert {
+        border: 1px solid #f6d9d6;
+        background: #fff6f4;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+        font-size: 13px;
+      }
+      .alert b {
+        font-size: 14px;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .alert .sh {
+        gap: 10px;
+      }
+      .rd {
+        margin-left: auto;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ef4444;
+      }
+      .alert p {
+        margin: 14px 0 16px;
+      }
+      .fo {
+        display: flex;
+        justify-content: space-between;
+      }
+      .fo a {
+        color: var(--brand);
+        font-weight: 500;
+      }
+      .dr {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-top: 1px solid #eceef6;
+      }
+      .dr div {
+        flex: 1;
+        min-width: 0;
+      }
+      .dr b {
+        display: block;
+        font-size: 14px;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .dr small {
+        font-size: 12px;
+      }
+      .dr em {
+        font-style: normal;
+        color: var(--brand);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .more {
+        display: block;
+        margin-top: 10px;
+        color: var(--brand);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .cs b {
+        display: block;
+        color: var(--ink);
+        font-weight: 500;
+        font-size: 16px;
+        margin: 16px 0 4px;
+      }
+      .pr {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin-top: 20px;
+      }
+      .pr span:last-child {
+        color: var(--brand);
+        font-weight: 600;
+      }
+      .pb {
+        height: 7px;
+        background: #e8eaf5;
+        border-radius: 9px;
+        margin: 10px 0 16px;
+        overflow: hidden;
+      }
+      .pb i {
+        display: block;
+        width: 74%;
+        height: 100%;
+        background: var(--brand);
+      }
+      .tm {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+      }
+      .vb {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #c9cef5;
+        color: var(--brand);
+        border-radius: 10px;
+        padding: 13px;
+        margin-top: 18px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .vb:hover {
+        background: #f3f4ff;
+      }
+      .priv {
+        display: flex;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--mu);
+        padding: 0 6px;
+        color: #4a4e6d;
+      }
+      .priv svg {
+        color: var(--brand);
+        flex: none;
+      }
+      /* Page footer */
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 26px 32px 0;
+        padding: 20px 0 28px;
+        border-top: 1px solid #dfe2ee;
+        font-size: 13px;
+        color: var(--mu);
+      }
+      /* Doubts page */
+      /* Doubts page: list, detail panel, replies and buttons */
+      .dgrid {
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 24px;
+        margin-top: 26px;
+        align-items: start;
+      }
+      .dq {
+        width: 100%;
+        text-align: left;
+        padding: 18px;
+        margin-bottom: 14px;
+        display: block;
+        font: inherit;
+      }
+      .dq:hover {
+        border-color: #c9cef5;
+      }
+      .dq.sel {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(61, 82, 240, 0.1);
+      }
+      .dq p {
+        margin: 14px 0 12px;
+        font-size: 14px;
+        color: #4a4e6d;
+      }
+      .tag {
+        background: #e8ebff;
+        color: var(--brand);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      .detail {
+        position: sticky;
+        top: 20px;
+      }
+      .qb {
+        background: #f6f7fc;
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 18px;
+      }
+      .qb small {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .qb b {
+        display: block;
+        font-size: 16px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .qb span {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+      .qb.ctx {
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+      .reply {
+        background: #e8ebff;
+        border-radius: 12px;
+        padding: 14px;
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .reply small {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--brand);
+        font-weight: 600;
+      }
+      .lbl {
+        display: block;
+        margin: 20px 0 10px;
+        font-weight: 600;
+      }
+      .quick {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .quick button {
+        border: 1px solid #c9cef5;
+        background: #fff;
+        color: var(--brand);
+        border-radius: 999px;
+        padding: 0 14px;
+        min-height: 36px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .quick button:hover {
+        background: #f3f4ff;
+      }
+      textarea {
+        width: 100%;
+        margin-top: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+        font: inherit;
+        font-size: 14px;
+        resize: vertical;
+        color: var(--ink);
+      }
+      textarea:focus {
+        outline: 0;
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(61, 82, 240, 0.14);
+      }
+      .acts {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        border: 0;
+        background: var(--brand);
+        color: #fff;
+        border-radius: 10px;
+        padding: 0 18px;
+        min-height: 44px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .btn:hover {
+        background: #3145d8;
+      }
+      .btn.ghost {
+        background: #fff;
+        color: var(--brand);
+        border: 1px solid #c9cef5;
+      }
+      .btn.ghost:hover {
+        background: #f3f4ff;
+      }
+      .note {
+        margin-top: 14px;
+        font-size: 13px;
+        color: var(--mu);
+      }
+      /* Keyboard focus outline (accessibility) */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid rgba(61, 82, 240, 0.5);
+        outline-offset: 2px;
+      }
+      /* Responsive rules for smaller screens */
+      @media (max-width: 1180px) {
+        .cols,
+        .dgrid {
+          grid-template-columns: 1fr;
+        }
+        .detail {
+          position: static;
+        }
+      }
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        .sb {
+          position: static;
+          height: auto;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 6px;
+          padding: 14px;
+        }
+        .sb .wl,
+        .live-box,
+        .sf {
+          display: none;
+        }
+        .kpis,
+        .kpis.three,
+        .sgrid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .top {
+          padding: 0 16px;
+        }
+        .content {
+          padding: 20px 16px;
+        }
+        .foot {
+          margin: 20px 16px 0;
+        }
+      }
+      @media (max-width: 560px) {
+        .kpis,
+        .kpis.three,
+        .sgrid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          flex-direction: column;
+        }
+        .bc,
+        .who div {
+          display: none;
+        }
+      }
+      /* Turn off transitions for users who prefer less motion */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE SKELETON: sidebar + main area (filled by JavaScript) -->
+    <div class="shell">
+      <!-- Left sidebar: logo, menu and session info -->
+      <aside class="sb" id="sb"></aside>
+      <div class="mn">
+        <!-- Top bar: breadcrumb, live status, faculty profile -->
+        <header class="top" id="top"></header>
+        <!-- Main view: Dashboard or Doubts page is rendered here -->
+        <div class="content" id="view"></div>
+        <!-- Footer text -->
+        <footer class="foot">
+          <span>More focus. More possibility.</span
+          ><span>FocusTrack · A mindful approach to learning</span>
+        </footer>
+      </div>
+    </div>
+    <!-- JAVASCRIPT: data, rendering, events and routing -->
+    <script>
+      /* ---------- Sample data (replace with your API) ---------- */
+      // Label and colors for each risk level
+      const RISK = {
+        low: { label: "Low risk", dot: "#22c55e", bg: "#e3f8ec", fg: "#12804a" },
+        med: { label: "Medium risk", dot: "#f59e0b", bg: "#fdf0d2", fg: "#8a5a00" },
+        high: { label: "High risk", dot: "#ef4444", bg: "#fde4e4", fg: "#b42328" }
+      };
+      // Student cards data
+      const students = [
+        {
+          id: "CS2021042",
+          ini: "AV",
+          name: "Aman Verma",
+          risk: "high",
+          pct: 35,
+          msg: "Multiple tab switches detected",
+          bg: "#fdecd0",
+          fg: "#b45f06"
+        },
+        {
+          id: "CS2021008",
+          ini: "RS",
+          name: "Rahul Sharma",
+          risk: "low",
+          pct: 82,
+          msg: "Working on the assigned task",
+          bg: "#dbe7ff",
+          fg: "#2b4fb5"
+        },
+        {
+          id: "CS2021016",
+          ini: "PP",
+          name: "Priya Patel",
+          risk: "med",
+          pct: 58,
+          msg: "Inactive for the last 2 minutes",
+          bg: "#f1e4ff",
+          fg: "#7a3fb3"
+        },
+        {
+          id: "CS2021024",
+          ini: "SG",
+          name: "Sneha Gupta",
+          risk: "low",
+          pct: 94,
+          msg: "Working on the assigned task",
+          bg: "#ffe0ea",
+          fg: "#b3365f"
+        },
+        {
+          id: "CS2021031",
+          ini: "AS",
+          name: "Arjun Singh",
+          risk: "low",
+          pct: 76,
+          msg: "Working on the assigned task",
+          bg: "#d3f5ee",
+          fg: "#1c7a68"
+        },
+        {
+          id: "CS2021037",
+          ini: "ND",
+          name: "Neha Desai",
+          risk: "low",
+          pct: 68,
+          msg: "Working on the assigned task",
+          bg: "#fdeec3",
+          fg: "#8a6400"
+        }
+      ];
+      // "Needs attention" alerts data
+      const alerts = [
+        {
+          ini: "AV",
+          name: "Aman Verma",
+          text: "Switched tabs 8 times in 5 min",
+          ago: "2 min ago",
+          bg: "#fdecd0",
+          fg: "#b45f06"
+        },
+        {
+          ini: "RJ",
+          name: "Rohan Joshi",
+          text: "Inactive for over 10 minutes",
+          ago: "4 min ago",
+          bg: "#fde2e2",
+          fg: "#b42328"
+        }
+      ];
+      // Student questions data
+      const doubts = [
+        {
+          id: 1,
+          ini: "RS",
+          name: "Rahul Sharma",
+          sid: "CS2021008",
+          topic: "Linked List",
+          mins: 2,
+          bg: "#dbe7ff",
+          fg: "#2b4fb5",
+          status: "open",
+          replies: [],
+          focus: 82,
+          q: "How do I delete a node from the middle of a linked list?",
+          more: "I keep losing the rest of the list after changing next."
+        },
+        {
+          id: 2,
+          ini: "PP",
+          name: "Priya Patel",
+          sid: "CS2021016",
+          topic: "Linked List",
+          mins: 5,
+          bg: "#f1e4ff",
+          fg: "#7a3fb3",
+          status: "open",
+          replies: [],
+          focus: 58,
+          q: "Why does my head pointer become null after insert at head?",
+          more: "I set head = newNode before linking it to the old head."
+        },
+        {
+          id: 3,
+          ini: "AS",
+          name: "Arjun Singh",
+          sid: "CS2021031",
+          topic: "Concepts",
+          mins: 8,
+          bg: "#d3f5ee",
+          fg: "#1c7a68",
+          status: "open",
+          replies: [],
+          focus: 76,
+          q: "What is the difference between singly and doubly linked lists?",
+          more: "When should I choose one over the other?"
+        },
+        {
+          id: 4,
+          ini: "SG",
+          name: "Sneha Gupta",
+          sid: "CS2021024",
+          topic: "Linked List",
+          mins: 12,
+          bg: "#ffe0ea",
+          fg: "#b3365f",
+          status: "answered",
+          replies: ["Traversal is O(n)."],
+          focus: 94,
+          q: "What is the time complexity of traversing a linked list?",
+          more: ""
+        },
+        {
+          id: 5,
+          ini: "ND",
+          name: "Neha Desai",
+          sid: "CS2021037",
+          topic: "Lab",
+          mins: 25,
+          bg: "#fdeec3",
+          fg: "#8a6400",
+          status: "answered",
+          replies: ["Yes, a dummy node is fine."],
+          focus: 68,
+          q: "Can I use a dummy node for the lab submission?",
+          more: ""
+        }
+      ];
+      // Ready-made quick replies
+      const QUICK = [
+        "See the pointer example",
+        "Check the next pointer",
+        "I will explain in class"
+      ];
+
+      /* ---------- Helpers ---------- */
+      // Short helper to select an element
+      const $ = (s) => document.querySelector(s);
+      // Escape user text to prevent HTML injection
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
+        );
+      // SVG path data for the icons
+      const P = {
+        grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+        monitor: "M3 4h18v12H3zM8 20h8M12 16v4",
+        tasks: "M7 4h10v16H7zM10 9h4M10 13h4",
+        chat: "M4 5h16v11H9l-5 4z",
+        chart: "M5 20V10M12 20V4M19 20v-7",
+        shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+        gear: "M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3",
+        out: "M10 4H5v16h5M15 8l4 4-4 4M9 12h10",
+        users: "M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 6a3 3 0 010 6",
+        clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
+        warn: "M12 4l9 16H3zM12 10v4M12 17v.01",
+        bell: "M6 17V11a6 6 0 1112 0v6l2 2H4zM10 21h4",
+        search: "M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4",
+        arrow: "M5 12h14M13 6l6 6-6 6"
+      };
+      // Build an SVG icon by name
+      const icon = (n, s = 18) =>
+        `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+      // Count unanswered doubts
+      const openCount = () => doubts.filter((d) => d.status === "open").length;
+      // "Waiting" or "Answered" label for a doubt
+      const statusChip = (d) =>
+        d.status === "open"
+          ? `<span class="rk" style="background:#fdf0d2;color:#8a5a00">Waiting ${d.mins} min</span>`
+          : `<span class="rk" style="background:#e3f8ec;color:#12804a">Answered</span>`;
+
+      /* ---------- Layout ---------- */
+      // Sidebar menu items: label, icon, link
+      const NAV = [
+        ["Dashboard", "grid", "#/dashboard"],
+        ["Live Monitoring", "monitor", "#/dashboard"],
+        ["Tasks", "tasks", "#/dashboard"],
+        ["Doubts", "chat", "#/doubts"],
+        ["Analytics", "chart", "#/dashboard"],
+        ["Exam Mode", "shield", "#/dashboard"]
+      ];
+      // Draw the sidebar and top bar; highlight the active page
+      function renderSidebar(active) {
+        $("#sb").innerHTML = `
+    <div class="logo"><span class="lm">${icon("grid", 20)}</span>FocusTrack<sup>®</sup></div>
+    <div class="wl">WORKSPACE</div>
+    <nav>${NAV.map(([l, i, h]) => `<a href="${h}" class="nv ${l === active ? "on" : ""}">${icon(i)}${l}${l === "Doubts" && openCount() ? `<span class="badge">${openCount()}</span>` : ""}</a>`).join("")}</nav>
+    <div class="live-box"><b><i class="dg"></i>Session is live</b><span>CS301 · Data Structures</span><code>CS301-2025</code></div>
+    <a class="nv" href="#/dashboard">${icon("gear")}Settings</a>
+    <a class="nv" href="index.html">${icon("out")}Sign out</a>
+    <div class="sf"><span>FocusTrack v.2.0</span><span>Faculty workspace</span></div>`;
+        $("#top").innerHTML = `
+    <div class="bc">Workspace <span>›</span> <b>${active}</b></div>
+    <span class="lv"><i class="dg"></i>Live session</span>
+    <button class="bell" aria-label="Notifications">${icon("bell", 20)}<i></i></button>
+    <div class="who"><span class="av big">SM</span><div><b>Prof. S. Mehta</b><small>Faculty</small></div></div>`;
+      }
+
+      /* ---------- Dashboard ---------- */
+      // Dashboard state: selected tab and search text
+      let tab = "all",
+        sq = "";
+      // Circular progress ring for a percentage
+      function ring(p, c) {
+        return `<div class="ring" role="img" aria-label="${p} percent"><svg width="60" height="60" viewBox="0 0 60 60" style="transform:rotate(-90deg)"><circle cx="30" cy="30" r="24" fill="none" stroke="#eceef6" stroke-width="5"/><circle cx="30" cy="30" r="24" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${p * 1.508} 150.8"/></svg><em>${p}%</em></div>`;
+      }
+      // Show student cards filtered by tab and search
+      function renderStudents() {
+        const list = students.filter(
+          (s) =>
+            (tab === "all" || s.risk === tab) && s.name.toLowerCase().includes(sq.toLowerCase())
+        );
+        $("#sgrid").innerHTML =
+          list
+            .map((s) => {
+              const r = RISK[s.risk];
+              return `
+    <article class="card stu">
+      <div class="sh"><span class="av" style="background:${s.bg};color:${s.fg}">${s.ini}</span><div><b>${s.name}</b><small>${s.id}</small></div>
+        <span class="rk" style="background:${r.bg};color:${r.fg}"><i style="background:${r.dot}"></i>${r.label}</span></div>
+      <div class="task"><div><small>Current task</small><b>Linked List Implementation</b><span>${icon("clock", 13)} 38 min remaining</span></div>${ring(s.pct, r.dot)}</div>
+      <div class="msg"><i style="background:${r.dot}"></i>${s.msg}</div>
+    </article>`;
+            })
+            .join("") || `<p class="empty">No students match your search.</p>`;
+        $("#meta").firstElementChild.textContent = `Showing ${list.length} of 42 students`;
+      }
+      // Build the full Dashboard page and attach its events
+      function viewDashboard() {
+        renderSidebar("Dashboard");
+        const KP = [
+          [
+            "Active students",
+            "42",
+            "of 45 enrolled students",
+            "93% attendance",
+            "#3d52f0",
+            "#e8ebff",
+            "users"
+          ],
+          [
+            "Low risk",
+            "34",
+            "Focused and on track",
+            "81% of students",
+            "#22c55e",
+            "#e3f8ec",
+            "shield"
+          ],
+          [
+            "Medium risk",
+            "6",
+            "May need a gentle nudge",
+            "14% of students",
+            "#f59e0b",
+            "#fdf0d2",
+            "clock"
+          ],
+          [
+            "High risk",
+            "2",
+            "Your attention can help",
+            "5% of students",
+            "#ef4444",
+            "#fde4e4",
+            "warn"
+          ]
+        ];
+        const TB = [
+          ["all", "All students"],
+          ["low", "Low risk"],
+          ["med", "Medium risk"],
+          ["high", "High risk"]
+        ];
+        const open = doubts.filter((d) => d.status === "open");
+        $("#view").innerHTML = `
+    <div class="hero"><div><div class="ey"><i></i>CS301 · DATA STRUCTURES</div><h1>Good morning, Prof. Mehta</h1><p>Here’s a little clarity on your classroom today.</p></div>
+      <div class="date">${icon("clock", 15)}Monday, 24 February 2025</div></div>
+    <div class="kpis">${KP.map(([t, v, s, f, c, bg, ic]) => `<div class="card kpi"><div class="kt">${t}<span class="kic" style="background:${bg};color:${c}">${icon(ic)}</span></div><strong>${v}</strong><p>${s}</p><small><i style="background:${c}"></i>${f}</small></div>`).join("")}</div>
+    <div class="cols">
+      <section>
+        <div class="sec"><h2>Classroom overview</h2><span class="chip">42 students</span><a href="#/dashboard">View live ${icon("arrow", 14)}</a></div>
+        <div class="toolbar">
+          <div class="tabs" role="tablist">${TB.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${l}</button>`).join("")}</div>
+          <label class="search">${icon("search", 16)}<input id="sq" value="${esc(sq)}" placeholder="Search students"></label>
+        </div>
+        <div class="sgrid" id="sgrid"></div>
+        <div class="meta" id="meta"><span></span><span>Last synced just now</span></div>
+      </section>
+      <aside class="rail">
+        <div class="card pad"><div class="rt"><h3>Needs attention</h3><span class="rk" style="background:#fde4e4;color:#b42328">${alerts.length}</span></div><p class="hint">A timely check-in makes a difference.</p>
+          ${alerts.map((a) => `<div class="alert"><div class="sh"><span class="av sm" style="background:${a.bg};color:${a.fg}">${a.ini}</span><b>${a.name}</b><i class="rd"></i></div><p>${a.text}</p><div class="fo"><span>${a.ago}</span><a href="#/dashboard">Check in →</a></div></div>`).join("")}</div>
+        <div class="card pad"><div class="rt"><h3>Doubts</h3><span class="rk" style="background:#e8ebff;color:#3d52f0">${open.length} open</span></div>
+          ${
+            open
+              .slice(0, 3)
+              .map(
+                (d) =>
+                  `<a class="dr" href="#/doubts" data-open="${d.id}"><span class="av sm" style="background:${d.bg};color:${d.fg}">${d.ini}</span><div><b>${d.name}</b><small>${d.topic} · waiting ${d.mins} min</small></div><em>Reply</em></a>`
+              )
+              .join("") || `<p class="hint">All caught up. No open doubts.</p>`
+          }
+          <a class="more" href="#/doubts">View all doubts →</a></div>
+        <div class="card pad cs"><div class="rt"><h3>Current session</h3>${icon("monitor")}</div><b>Data Structures Lab</b><small>CS301 · Semester IV</small>
+          <div class="pr"><span>Task completion</span><span>74%</span></div><div class="pb"><i></i></div><div class="tm">${icon("clock", 14)}10:00 AM – 12:00 PM</div>
+          <a class="vb" href="#/dashboard">View assigned task ${icon("arrow", 14)}</a></div>
+        <p class="priv">${icon("shield", 16)}Privacy first. Insights are here to support learning, not to judge.</p>
+      </aside>
+    </div>`;
+        renderStudents();
+        document.querySelectorAll("[data-tab]").forEach((b) =>
+          b.addEventListener("click", () => {
+            tab = b.dataset.tab;
+            document
+              .querySelectorAll("[data-tab]")
+              .forEach((x) => x.setAttribute("aria-selected", x === b));
+            renderStudents();
+          })
+        );
+        $("#sq").addEventListener("input", (e) => {
+          sq = e.target.value;
+          renderStudents();
+        });
+        document.querySelectorAll("[data-open]").forEach((a) =>
+          a.addEventListener("click", () => {
+            sel = Number(a.dataset.open);
+          })
+        );
+      }
+
+      /* ---------- Doubts ---------- */
+      // Doubts page state: filter, search, selection, draft, message
+      let dfilter = "all",
+        dq = "",
+        sel = 1,
+        draft = "",
+        note = "";
+      // Summary cards and tab counts on the Doubts page
+      function renderDoubtKpis() {
+        const open = openCount(),
+          ans = doubts.length - open;
+        $("#dk").innerHTML = [
+          ["Open doubts", open, "Oldest waiting 8 min"],
+          ["Answered today", 10 + ans, "Across 9 students"],
+          ["Avg. response time", "4 min", "Faster than last week"]
+        ]
+          .map(
+            ([t, v, s]) =>
+              `<div class="card kpi"><div class="kt">${t}</div><strong>${v}</strong><p style="border:0;padding:0">${s}</p></div>`
+          )
+          .join("");
+        document.querySelectorAll("[data-dtab]").forEach((b) => {
+          const k = b.dataset.dtab;
+          b.textContent =
+            k === "all"
+              ? `All ${doubts.length}`
+              : k === "open"
+                ? `Open ${open}`
+                : `Answered ${ans}`;
+        });
+      }
+      // Filtered list of doubts; click to select one
+      function renderDoubtList() {
+        const list = doubts.filter(
+          (d) =>
+            (dfilter === "all" || d.status === dfilter) &&
+            (d.q + d.name).toLowerCase().includes(dq.toLowerCase())
+        );
+        $("#dlist").innerHTML =
+          list
+            .map(
+              (d) => `
+    <button class="card dq ${d.id === sel ? "sel" : ""}" data-sel="${d.id}">
+      <div class="sh"><span class="av" style="background:${d.bg};color:${d.fg}">${d.ini}</span><div><b>${d.name}</b><small>${d.sid}</small></div>${statusChip(d)}</div>
+      <p>${d.q}</p><span class="tag">${d.topic}</span></button>`
+            )
+            .join("") || `<p class="empty">No doubts found.</p>`;
+        document.querySelectorAll("[data-sel]").forEach((b) =>
+          b.addEventListener("click", () => {
+            sel = Number(b.dataset.sel);
+            draft = "";
+            note = "";
+            renderDoubtList();
+            renderDetail();
+          })
+        );
+      }
+      // Selected doubt details, reply box and action buttons
+      function renderDetail() {
+        const d = doubts.find((x) => x.id === sel);
+        if (!d) {
+          $("#detail").innerHTML = "";
+          return;
+        }
+        $("#detail").innerHTML = `
+    <div class="sh"><span class="av big" style="background:${d.bg};color:${d.fg}">${d.ini}</span><div><b class="lg">${d.name}</b><small>${d.sid} · Linked List Implementation</small></div>${statusChip(d)}</div>
+    <div class="qb"><small>Question</small><b>${d.q}</b>${d.more ? `<span>${d.more}</span>` : ""}</div>
+    <div class="qb ctx"><small>Student context</small><span>Task: Linked List Implementation · 38 min remaining · Focus ${d.focus}%</span></div>
+    ${d.replies.map((r) => `<div class="reply"><small>Your reply</small>${esc(r)}</div>`).join("")}
+    <small class="lbl">Quick replies</small>
+    <div class="quick">${QUICK.map((t) => `<button data-quick="${esc(t)}">${t}</button>`).join("")}</div>
+    <textarea id="reply" rows="5" placeholder="Write a reply to ${d.name.split(" ")[0]}…">${esc(draft)}</textarea>
+    <div class="acts"><button class="btn" id="send">Send reply</button><button class="btn ghost" id="cls">Answer in class</button><button class="btn ghost" id="all">Share with everyone</button></div>
+    <p class="note" role="status">${note || "Replies are private to the student unless you share them with the class."}</p>`;
+        const ta = $("#reply");
+        ta.addEventListener("input", () => (draft = ta.value));
+        document.querySelectorAll("[data-quick]").forEach((b) =>
+          b.addEventListener("click", () => {
+            draft = b.dataset.quick;
+            ta.value = draft;
+            ta.focus();
+          })
+        );
+        const done = (msg) => {
+          note = msg;
+          renderSidebar("Doubts");
+          renderDoubtKpis();
+          renderDoubtList();
+          renderDetail();
+        };
+        $("#send").addEventListener("click", () => {
+          if (!draft.trim()) {
+            note = "Write a reply first.";
+            renderDetail();
+            return;
+          }
+          d.status = "answered";
+          d.replies.push(draft.trim());
+          draft = "";
+          done(`Reply sent to ${d.name}.`);
+        });
+        $("#cls").addEventListener("click", () => {
+          d.status = "answered";
+          done("Marked as answered in class.");
+        });
+        $("#all").addEventListener("click", () => {
+          note = "Shared with the whole class.";
+          renderDetail();
+        });
+      }
+      // Build the full Doubts page and attach its events
+      function viewDoubts() {
+        renderSidebar("Doubts");
+        $("#view").innerHTML = `
+    <div class="hero"><div><h1>Doubts</h1><p>Questions from your students, in the order they arrived.</p></div></div>
+    <div class="kpis three" id="dk"></div>
+    <div class="dgrid">
+      <section>
+        <div class="toolbar">
+          <div class="tabs">${["all", "open", "answered"].map((k) => `<button data-dtab="${k}" aria-selected="${k === dfilter}"></button>`).join("")}</div>
+          <label class="search">${icon("search", 16)}<input id="dsq" value="${esc(dq)}" placeholder="Search doubts"></label>
+        </div>
+        <div id="dlist"></div>
+      </section>
+      <section class="card pad detail" id="detail"></section>
+    </div>`;
+        renderDoubtKpis();
+        renderDoubtList();
+        renderDetail();
+        document.querySelectorAll("[data-dtab]").forEach((b) =>
+          b.addEventListener("click", () => {
+            dfilter = b.dataset.dtab;
+            document
+              .querySelectorAll("[data-dtab]")
+              .forEach((x) => x.setAttribute("aria-selected", x === b));
+            renderDoubtList();
+          })
+        );
+        $("#dsq").addEventListener("input", (e) => {
+          dq = e.target.value;
+          renderDoubtList();
+        });
+      }
+
+      /* ---------- Tiny hash router ---------- */
+      // Router: open a page based on the URL hash
+      function route() {
+        if (location.hash === "#/doubts") viewDoubts();
+        else viewDashboard();
+        window.scrollTo(0, 0);
+      }
+      // Re-render when the URL changes, then run once on load
+      window.addEventListener("hashchange", route);
+      route();
+    </script>
+  </body>
 </html>
