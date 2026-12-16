@@ -505,6 +505,7 @@ https://github.com/patelhet9126/CP-II-Project
 Happy Coding! 🚀
 
 
+<img width="860" height="425" alt="Screenshot 2026-12-16 173852" src="https://github.com/user-attachments/assets/5d820de0-d475-47c0-8eb2-d438938ab74b" />
 
 
 
