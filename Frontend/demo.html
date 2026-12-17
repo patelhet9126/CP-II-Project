@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusTrack – Join Session</title>
+<style>
+      /* Load the Inter font from Google Fonts */
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      /* Theme colors (CSS variables) */
+      :root {
+        --navy: #1f2560;
+        --nb: #3a418a;
+        --ink: #171b4b;
+        --mu: #6a6e8c;
+        --brand: #3d52f0;
+        --line: #e6e8f2;
+        --bg: #f1f2f8;
+      }
+      /* Basic reset and default element styles */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Inter, system-ui, sans-serif;
+        color: #4a4e6d;
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      small {
+        font-size: 13px;
+        color: var(--mu);
+      }
+      /* Page layout: sidebar column + content column */
+      .shell {
+        display: grid;
+        grid-template-columns: 263px 1fr;
+        min-height: 100vh;
+      }
+      /* Sidebar, logo, menu links and live session box */
+      .sb {
+        background: var(--navy);
+        color: #d6d9f7;
+        padding: 30px 24px 18px;
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .logo sup {
+        font-size: 9px;
+        color: #6b73ff;
+        margin-left: -8px;
+      }
+      .lm {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: #6b73ff;
+        display: grid;
+        place-items: center;
+      }
+      .wl {
+        margin: 34px 0 14px;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        font-weight: 600;
+        color: #aab0e6;
+      }
+      .nv {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 14px;
+        height: 48px;
+        border-radius: 10px;
+        font-size: 15px;
+        margin-bottom: 6px;
+        color: #d6d9f7;
+      }
+      .nv:hover {
+        background: #2a3175;
+      }
+      .nv.on {
+        background: var(--brand);
+        color: #fff;
+        font-weight: 500;
+      }
+      .badge {
+        margin-left: auto;
+        background: #4a528f;
+        color: #fff;
+        font-size: 12px;
+        border-radius: 6px;
+        padding: 2px 8px;
+      }
+      .live-box {
+        border: 1px solid var(--nb);
+        background: #252c6b;
+        border-radius: 12px;
+        padding: 16px;
+        margin: auto 0 24px;
+      }
+      .live-box b {
+        display: block;
+        color: #fff;
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+      .live-box span {
+        font-size: 13px;
+        display: block;
+        color: #e4e6fb;
+      }
+      .live-box code {
+        display: block;
+        margin-top: 12px;
+        color: #fff;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+      }
+      .dg {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #22c55e;
+        margin-right: 8px;
+      }
+      .sf {
+        border-top: 1px solid var(--nb);
+        margin-top: 14px;
+        padding-top: 14px;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: #c3c7ea;
+      }
+      /* Top header bar */
+      .top {
+        height: 72px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 32px;
+      }
+      .bc {
+        font-size: 14px;
+        color: var(--mu);
+      }
+      .bc b {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .bc span {
+        margin: 0 6px;
+      }
+      .lv {
+        margin-left: auto;
+        background: #e3f8ec;
+        color: #12804a;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 7px 12px;
+        border-radius: 999px;
+      }
+      .bell {
+        position: relative;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        width: 44px;
+        height: 44px;
+      }
+      .bell i {
+        position: absolute;
+        top: 10px;
+        right: 11px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ef4444;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-left: 1px solid var(--line);
+        padding-left: 20px;
+      }
+      .who b {
+        display: block;
+        font-size: 14px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      /* Round avatar circles (initials) */
+      .av {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+        font-size: 14px;
+        flex: none;
+      }
+      .av.big {
+        width: 46px;
+        height: 46px;
+        background: #ece6dc;
+        color: #4a4e6d;
+      }
+      .av.sm {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+      }
+      /* Page heading (greeting) and date box */
+      .content {
+        padding: 32px 32px 8px;
+      }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .ey {
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        font-weight: 500;
+      }
+      .ey i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--brand);
+        margin-right: 8px;
+      }
+      h1 {
+        font-size: 32px;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        margin-top: 10px;
+      }
+      .hero p {
+        margin-top: 10px;
+        font-size: 15px;
+      }
+      .date {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid #e1e4f0;
+        background: #fff;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      /* Common card and KPI summary cards */
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .pad {
+        padding: 22px;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-top: 28px;
+      }
+      .kpis.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .kpi {
+        padding: 22px;
+      }
+      .kt {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .kic {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+      }
+      .kpi strong {
+        display: block;
+        font-size: 36px;
+        color: var(--ink);
+        margin: 14px 0 4px;
+      }
+      .kpi p {
+        font-size: 13px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #eceef6;
+      }
+      .kpi small {
+        display: block;
+        margin-top: 12px;
+      }
+      .kpi small i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+      /* Classroom section: heading, filter tabs and search box */
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 26px;
+        margin-top: 34px;
+      }
+      .sec {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .sec h2 {
+        font-size: 21px;
+        color: var(--ink);
+      }
+      .chip {
+        background: #e8eaf5;
+        font-size: 12px;
+        padding: 4px 9px;
+        border-radius: 6px;
+      }
+      .sec a {
+        margin-left: auto;
+        color: var(--brand);
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0 16px;
+        flex-wrap: wrap;
+      }
+      .tabs {
+        display: flex;
+        background: #e8eaf5;
+        border-radius: 12px;
+        padding: 4px;
+        gap: 2px;
+      }
+      .tabs button {
+        border: 0;
+        background: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #4a4e6d;
+        min-height: 40px;
+      }
+      .tabs button[aria-selected="true"] {
+        background: #fff;
+        color: var(--brand);
+        font-weight: 500;
+        box-shadow: 0 1px 4px rgba(30, 36, 89, 0.15);
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #fff;
+        border: 1px solid #dcdff0;
+        border-radius: 10px;
+        padding: 0 14px;
+        height: 44px;
+        width: 210px;
+        color: #9aa0b8;
+      }
+      .search input {
+        border: 0;
+        outline: 0;
+        font: inherit;
+        font-size: 14px;
+        width: 100%;
+        color: var(--ink);
+      }
+      .search:focus-within {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(61, 82, 240, 0.14);
+      }
+      /* Student cards: risk label, task, progress ring, status */
+      .sgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .stu {
+        padding: 20px;
+      }
+      .sh {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .sh b {
+        display: block;
+        font-size: 15px;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .sh .lg {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .rk {
+        margin-left: auto;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 11px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .rk i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+      .task {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 18px 0 16px;
+      }
+      .task b {
+        display: block;
+        font-size: 16px;
+        color: var(--ink);
+        font-weight: 500;
+        margin: 5px 0 8px;
+      }
+      .task span {
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--mu);
+      }
+      .ring {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        flex: none;
+      }
+      .ring em {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .msg {
+        border-top: 1px solid #eceef6;
+        padding-top: 14px;
+        font-size: 13px;
+      }
+      .msg i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        margin-right: 10px;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--mu);
+        margin-top: 18px;
+      }
+      .empty {
+        grid-column: 1/-1;
+        padding: 24px;
+        color: var(--mu);
+      }
+      /* Right panel: alerts and current session */
+      .rail {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .rt {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .rt h3 {
+        font-size: 18px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .hint {
+        font-size: 13px;
+        margin: 8px 0 16px;
+      }
+      .alert {
+        border: 1px solid #f6d9d6;
+        background: #fff6f4;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+        font-size: 13px;
+      }
+      .alert b {
+        font-size: 14px;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .alert .sh {
+        gap: 10px;
+      }
+      .rd {
+        margin-left: auto;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ef4444;
+      }
+      .alert p {
+        margin: 14px 0 16px;
+      }
+      .fo {
+        display: flex;
+        justify-content: space-between;
+      }
+      .fo a {
+        color: var(--brand);
+        font-weight: 500;
+      }
+      .cs b {
+        display: block;
+        color: var(--ink);
+        font-weight: 500;
+        font-size: 16px;
+        margin: 16px 0 4px;
+      }
+      .pr {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin-top: 20px;
+      }
+      .pr span:last-child {
+        color: var(--brand);
+        font-weight: 600;
+      }
+      .pb {
+        height: 7px;
+        background: #e8eaf5;
+        border-radius: 9px;
+        margin: 10px 0 16px;
+        overflow: hidden;
+      }
+      .pb i {
+        display: block;
+        width: 74%;
+        height: 100%;
+        background: var(--brand);
+      }
+      .tm {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+      }
+      .vb {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #c9cef5;
+        color: var(--brand);
+        border-radius: 10px;
+        padding: 13px;
+        margin-top: 18px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .vb:hover {
+        background: #f3f4ff;
+      }
+      .priv {
+        display: flex;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--mu);
+        padding: 0 6px;
+        color: #4a4e6d;
+      }
+      .priv svg {
+        color: var(--brand);
+        flex: none;
+      }
+      /* Page footer */
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 26px 32px 0;
+        padding: 20px 0 28px;
+        border-top: 1px solid #dfe2ee;
+        font-size: 13px;
+        color: var(--mu);
+      }
+      /* Keyboard focus outline (accessibility) */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid rgba(61, 82, 240, 0.5);
+        outline-offset: 2px;
+      }
+      /* Responsive rules for smaller screens */
+      @media (max-width: 1180px) {
+        .cols,
+        .dgrid {
+          grid-template-columns: 1fr;
+        }
+        .detail {
+          position: static;
+        }
+      }
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        .sb {
+          position: static;
+          height: auto;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 6px;
+          padding: 14px;
+        }
+        .sb .wl,
+        .live-box,
+        .sf {
+          display: none;
+        }
+        .kpis,
+        .kpis.three,
+        .sgrid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .top {
+          padding: 0 16px;
+        }
+        .content {
+          padding: 20px 16px;
+        }
+        .foot {
+          margin: 20px 16px 0;
+        }
+      }
+      @media (max-width: 560px) {
+        .kpis,
+        .kpis.three,
+        .sgrid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          flex-direction: column;
+        }
+        .bc,
+        .who div {
+          display: none;
+        }
+      }
+      /* Turn off transitions for users who prefer less motion */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    /* ---------- Live session ---------- */
+#view button, form button { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--brand); background: #fff; color: var(--brand); font-weight: 600; }
+#view button.main, form button.main { background: var(--brand); color: #fff; }
+input:not([type="checkbox"]), textarea { display: block; width: 100%; margin: 5px 0 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.box { margin-top: 20px; }
+.code { font-size: 40px; letter-spacing: 0.12em; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="content" style="max-width: 640px; margin: auto">
+  <h1>Join lab session</h1>
+  <form class="card pad box" id="join">
+    <label>Session code<input name="code" required></label>
+    <label>Roll number<input name="roll" required></label>
+    <label>Name<input name="name" required></label>
+    <label><input type="checkbox" required> I agree that my tab switches and idle time are shared with faculty during this session.</label>
+    <p id="note" role="alert"></p>
+    <button type="button" class="main">Send join request</button>
+  </form>
+  <div class="card pad box" id="view" role="status"></div>
+</div>
+<script>
+// Use browser storage; if a preview blocks it, keep data in memory so the page still works
+const store = (() => {
+  try {
+    localStorage.setItem("ft-test", "1");
+    localStorage.removeItem("ft-test");
+    return localStorage;
+  } catch (e) {
+    const m = {};
+    document.body.insertAdjacentHTML("afterbegin", '<p role="status" style="position: fixed; bottom: 0; right: 0; z-index: 9; margin: 8px; padding: 10px; background: #fdf0d2">Preview mode: download and open in Chrome to connect faculty and students.</p>');
+    return { getItem: (k) => m[k] ?? null, setItem: (k, v) => (m[k] = String(v)), removeItem: (k) => delete m[k], keys: () => Object.keys(m) };
+  }
+})();
+const keys = () => (store.keys ? store.keys() : Object.keys(store));
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const read = (key) => { try { return JSON.parse(store.getItem(key)); } catch (e) { return null; } };
+const write = (key, value) => store.setItem(key, JSON.stringify(value));
+const left = (s) => { const t = Math.max(0, Math.round((s.ends - Date.now()) / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+// Student side: join with the code, wait for approval, then work on the task
+let me = null, switches = 0, lastInput = Date.now();
+const report = () => me && write("ft-stu-" + me.roll, { ...me, switches, away: document.hidden, idle: Date.now() - lastInput > 120000, seen: Date.now() });
+
+$("#join").onsubmit = (e) => e.preventDefault();
+  $("#join button").onclick = () => {
+    const form = $("#join");
+    if (!form.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(form));
+  const code = data.code.trim().toUpperCase();
+  if (read("ft-live")?.code !== code) { $("#note").textContent = "No live session found for this code."; return; }
+  me = { code, roll: data.roll.trim().toUpperCase(), name: data.name.trim() };
+  form.hidden = true;
+  report();
+  show();
+};
+
+function show() {
+  if (!me) return;
+  const s = read("ft-live");
+  if (!s || s.code !== me.code) { $("#view").textContent = "The session has ended. Monitoring has stopped."; me = null; return; }
+  if (s.rejected.includes(me.roll)) { $("#view").textContent = "Your request was not accepted."; return; }
+  if (!s.accepted.includes(me.roll)) { $("#view").textContent = "Request sent. Waiting for faculty to accept…"; return; }
+  $("#view").innerHTML = `<h2>${esc(s.topic)}</h2><p>${esc(s.subject)} · Room ${esc(s.room)}</p><p style="white-space: pre-wrap">${esc(s.task)}</p>
+    <div class="code">${left(s)}</div>${s.message ? `<p><b>Faculty:</b> ${esc(s.message)}</p>` : ""}<p><small>Focus tracking is on: tab switches and idle time.</small></p>`;
+}
+
+// Only tab switches and idle time are tracked (no screen capture)
+document.addEventListener("visibilitychange", () => { if (document.hidden) switches++; report(); });
+["keydown", "mousemove", "touchstart"].forEach((t) => document.addEventListener(t, () => (lastInput = Date.now())));
+window.addEventListener("storage", show);
+setInterval(() => { report(); show(); }, 1000);
+</script>
+</body>
+</html>
