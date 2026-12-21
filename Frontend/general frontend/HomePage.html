@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusTrack – Stay Focused. Learn Smarter.</title>
+    <style>
+      /* Theme */
+      :root {
+        --brand: #2347f5;
+        --navy: #0b1240;
+        --mu: #5c607e;
+        --line: #e3e7f8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, sans-serif;
+        color: var(--navy);
+        background: radial-gradient(circle at 85% 12%, #e4eaff, #fff 50%);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      /* Top navigation */
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 20px 6vw;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-size: 26px;
+        font-weight: 700;
+        margin-right: auto;
+      }
+      .nav a.link {
+        padding: 8px 12px;
+        font-weight: 500;
+      }
+      /* Buttons and cards */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 14px;
+        border: 1.5px solid var(--brand);
+        background: #fff;
+        color: var(--brand);
+        font:
+          600 16px Inter,
+          sans-serif;
+        cursor: pointer;
+      }
+      .btn.main {
+        background: var(--brand);
+        color: #fff;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 12px 32px rgba(35, 71, 245, 0.08);
+      }
+      /* Hero section */
+      .hero {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 50px 6vw;
+        flex-wrap: wrap;
+      }
+      .hero > div:first-child {
+        flex: 1;
+        min-width: 300px;
+      }
+      h1 {
+        font-size: clamp(40px, 6vw, 68px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      h1 span {
+        color: var(--brand);
+      }
+      .lead {
+        margin: 22px 0 28px;
+        font-size: 20px;
+        color: var(--mu);
+        max-width: 480px;
+      }
+      .actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      /* Laptop dashboard preview */
+      .preview {
+        flex: 1;
+        min-width: 300px;
+        max-width: 540px;
+      }
+      .stats {
+        display: flex;
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .stats div {
+        flex: 1;
+        text-align: center;
+        padding: 14px 6px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font-size: 13px;
+        color: var(--mu);
+      }
+      .stats b {
+        display: block;
+        font-size: 28px;
+        color: var(--navy);
+      }
+      .live {
+        float: right;
+        background: #e3f8ec;
+        color: #12804a;
+        padding: 3px 10px;
+        border-radius: 99px;
+        font-size: 12px;
+      }
+      .wave {
+        height: 100px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #e6ecff, #fff);
+      }
+      /* Feature strip, feature cards, steps and footer */
+      .strip,
+      .grid {
+        display: flex;
+        gap: 16px;
+        padding: 24px 6vw;
+        flex-wrap: wrap;
+      }
+      .strip {
+        border-top: 1px solid var(--line);
+      }
+      .strip > div,
+      .grid > div {
+        flex: 1;
+        min-width: 200px;
+      }
+      .strip p,
+      .grid p {
+        color: var(--mu);
+        margin-top: 6px;
+      }
+      section > h2 {
+        font-size: 32px;
+        padding: 50px 6vw 8px;
+      }
+      .num {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--brand);
+      }
+      footer {
+        margin-top: 40px;
+        padding: 30px 6vw;
+        border-top: 1px solid var(--line);
+        color: var(--mu);
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      footer div {
+        flex: 1;
+        min-width: 220px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top navigation -->
+    <header class="nav">
+      <a class="logo" href="home.html">FocusTrack</a>
+      <a class="link" href="#features">Features</a><a class="link" href="#how">How it works</a
+      ><a class="link" href="#about">About</a><a class="link" href="#contact">Contact</a>
+      <a class="btn" href="LoginFront.html">Login</a>
+      <a class="btn main" href="signup.html">Get started</a>
+    </header>
+
+    <!-- Hero: headline, call to action and dashboard preview -->
+    <main class="hero">
+      <div>
+        <h1>Stay Focused.<br /><span>Learn Smarter.</span></h1>
+        <p class="lead">A smarter way to manage classrooms and improve learning for everyone.</p>
+        <div class="actions">
+          <a class="btn main" href="signup.html">Get started →</a
+          ><a class="btn" href="#features">Learn more</a>
+        </div>
+      </div>
+      <div class="card preview" aria-label="Dashboard preview">
+        <b>FocusTrack</b><span class="live">● Live</span>
+        <div class="stats">
+          <div><b>92%</b>Focus score</div>
+          <div><b>42</b>Active students</div>
+          <div><b>94%</b>Attendance</div>
+        </div>
+        <div class="wave"></div>
+      </div>
+    </main>
+
+    <!-- Three highlights -->
+    <div class="strip">
+      <div>
+        <b>Smart monitoring</b>
+        <p>Track focus and activity</p>
+      </div>
+      <div>
+        <b>Real-time analytics</b>
+        <p>Get insights instantly</p>
+      </div>
+      <div>
+        <b>Better learning</b>
+        <p>Build a focused classroom</p>
+      </div>
+    </div>
+
+    <!-- Everything you need -->
+    <section id="features">
+      <h2>Everything you need</h2>
+      <div class="grid">
+        <div class="card">
+          <b>Live monitoring</b>
+          <p>Start a session with one code.</p>
+        </div>
+        <div class="card">
+          <b>Task manager</b>
+          <p>Assign, track and reuse tasks.</p>
+        </div>
+        <div class="card">
+          <b>Doubts</b>
+          <p>Answer students in one place.</p>
+        </div>
+        <div class="card">
+          <b>Analytics</b>
+          <p>Weekly, monthly and 6-month reports.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get started in 3 steps -->
+    <section id="how">
+      <h2>Get started in 3 steps</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="num">1</div>
+          <b>Sign up</b>
+          <p>Choose Faculty or Student.</p>
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <b>Get your ID</b>
+          <p>Created instantly after verification.</p>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <b>Login and start</b>
+          <p>Join or run a live session.</p>
+        </div>
+      </div>
+      <p style="padding: 10px 6vw"><a class="btn main" href="signup.html">Create free account →</a></p>
+    </section>
+
+    <!-- Footer with About and Contact -->
+    <footer>
+      <div id="about">
+        <b>About</b>
+        <p>
+          FocusTrack helps teachers run focused classrooms. Monitoring is consent-based and limited to tab
+          switches and idle time.
+        </p>
+      </div>
+      <div id="contact">
+        <b>Contact</b>
+        <p>support@focustrack.example</p>
+      </div>
+      <div>© FocusTrack · A mindful approach to learning</div>
+    </footer>
+  </body>
+</html>
