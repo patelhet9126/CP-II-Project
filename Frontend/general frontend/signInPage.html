@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusTrack – Create account</title>
+    <style>
+      /* Theme */
+      :root {
+        --brand: #2347f5;
+        --navy: #0b1240;
+        --mu: #5c607e;
+        --line: #e3e7f8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, sans-serif;
+        color: var(--navy);
+        background: radial-gradient(circle at 85% 12%, #e4eaff, #fff 50%);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      /* Top navigation */
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 20px 6vw;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-size: 26px;
+        font-weight: 700;
+        margin-right: auto;
+      }
+      .nav a.link {
+        padding: 8px 12px;
+        font-weight: 500;
+      }
+      /* Buttons and cards */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 14px;
+        border: 1.5px solid var(--brand);
+        background: #fff;
+        color: var(--brand);
+        font:
+          600 16px Inter,
+          sans-serif;
+        cursor: pointer;
+      }
+      .btn.main {
+        background: var(--brand);
+        color: #fff;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 12px 32px rgba(35, 71, 245, 0.08);
+      }
+      /* Sign-up flow */
+      .wrap {
+        max-width: 720px;
+        margin: 10px auto 60px;
+        padding: 0 20px;
+      }
+      .steps {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .steps div {
+        flex: 1;
+        padding-top: 8px;
+        border-top: 4px solid #d5daf0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--mu);
+      }
+      .steps div.on {
+        border-color: var(--brand);
+        color: var(--navy);
+      }
+      label {
+        display: block;
+        margin-top: 14px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      input,
+      select {
+        width: 100%;
+        height: 46px;
+        margin-top: 6px;
+        padding: 0 12px;
+        border: 1px solid #d5daf0;
+        border-radius: 12px;
+        font: inherit;
+        font-weight: 400;
+      }
+      input[type="checkbox"] {
+        width: auto;
+        height: auto;
+        margin-right: 8px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+      }
+      .pick {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .pick button {
+        flex: 1;
+        min-width: 220px;
+        text-align: left;
+        padding: 24px;
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+        font: inherit;
+        cursor: pointer;
+      }
+      .pick button:hover {
+        border-color: var(--brand);
+      }
+      .err {
+        color: #b42328;
+        min-height: 22px;
+        margin-top: 10px;
+      }
+      .id {
+        margin: 20px 0;
+        padding: 22px;
+        border-radius: 16px;
+        background: #eef1fd;
+        color: var(--brand);
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-align: center;
+      }
+      .bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      @media (max-width: 600px) {
+        .cols {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* Show only the active step */
+      .step {
+        display: none;
+      }
+      .step.on {
+        display: block;
+      }
+      .hide {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="home.html">FocusTrack</a><a class="btn" href="LoginFront.html">Login</a>
+    </header>
+
+    <div class="wrap">
+      <!-- Step bar -->
+      <div class="steps" id="steps">
+        <div class="on">1. Role</div>
+        <div>2. Details</div>
+        <div>3. Verify email</div>
+        <div>4. Your ID</div>
+      </div>
+
+      <!-- Step 1: choose role -->
+      <section class="card step on" id="step-1">
+        <h2>How will you use FocusTrack?</h2>
+        <p style="color: #5c607e; margin: 6px 0 20px">Pick one. Your ID is created after sign-up.</p>
+        <div class="pick">
+          <button type="button" data-role="Faculty">
+            <b>I am a Faculty</b><br />Run live sessions, assign tasks, see progress.
+          </button>
+          <button type="button" data-role="Student">
+            <b>I am a Student</b><br />Join sessions, finish tasks, ask doubts.
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 2: details form (field names are the same names you can use in Python) -->
+      <section class="card step" id="step-2">
+        <h2 id="details-title">Details</h2>
+        <form id="details-form">
+          <input type="hidden" name="role" id="role-input" />
+          <label>Full name<input name="name" type="text" required /></label>
+          <div class="cols">
+            <label>Email address<input name="email" type="email" required /></label
+            ><label
+              >Mobile number<input name="mobile" type="tel" pattern="[0-9]{10}" title="10 digits" required
+            /></label>
+          </div>
+          <div class="cols">
+            <label>Institute / college<input name="institute" type="text" required /></label
+            ><label>Institute code<input name="icode" type="text" required /></label>
+          </div>
+          <div class="cols">
+            <label
+              >Department<select name="dept" required>
+                <option>CS</option>
+                <option>IT</option>
+                <option>EC</option>
+                <option>ME</option>
+                <option>CE</option>
+              </select></label
+            >
+            <!-- Student fields -->
+            <label class="for-student">Roll / enrollment number<input name="roll" type="text" /></label>
+            <!-- Faculty field -->
+            <label class="for-faculty">Employee / staff code<input name="staffcode" type="text" /></label>
+          </div>
+          <div class="cols for-student">
+            <label>Course / program<input name="course" type="text" /></label>
+            <label>Semester<input name="sem" type="number" min="1" max="12" /></label>
+          </div>
+          <label class="for-student">Batch / division<input name="batch" type="text" /></label>
+          <div class="cols for-faculty">
+            <label>Designation<input name="designation" type="text" /></label>
+            <label>Subjects you teach<input name="subjects" type="text" /></label>
+          </div>
+          <div class="cols">
+            <label
+              >Password (min 8 characters)<input
+                name="password"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                required /></label
+            ><label
+              >Confirm password<input name="password2" type="password" autocomplete="new-password" required
+            /></label>
+          </div>
+          <label style="font-weight: 400"
+            ><input type="checkbox" name="terms" required />I agree to the Terms and Privacy Policy.</label
+          >
+          <label class="for-student" style="font-weight: 400"
+            ><input type="checkbox" name="monitoring_consent" />I understand that my tab switches and idle
+            time are shared with faculty during live sessions.</label
+          >
+          <p class="err" role="alert" id="details-error"></p>
+          <div class="bar">
+            <button type="button" class="btn" data-go="1">Back</button
+            ><button type="submit" class="btn main">Continue</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Step 3: email verification -->
+      <section class="card step" id="step-3">
+        <h2>Verify your email</h2>
+        <p style="color: #5c607e; margin-top: 6px">Enter the 6-digit code sent to your email.</p>
+        <form id="verify-form">
+          <label>6-digit code<input name="code" inputmode="numeric" maxlength="6" required /></label>
+          <p class="err" role="alert" id="verify-error"></p>
+          <div class="bar">
+            <button type="button" class="btn" data-go="2">Back</button
+            ><button type="submit" class="btn main">Verify and create ID</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Step 4: generated ID (your backend fills the values) -->
+      <section class="card step" id="step-4" style="text-align: center">
+        <div style="font-size: 44px">✅</div>
+        <h2>Welcome, <span id="user-name"></span></h2>
+        <p style="color: #5c607e; margin-top: 6px">
+          Your <span id="user-role"></span> ID is ready. Save it; you will use it to login.
+        </p>
+        <div class="id" id="generated-id">—</div>
+        <div class="bar" style="justify-content: center">
+          <button type="button" class="btn" id="copy-id">Copy ID</button>
+          <a class="btn" id="download-card" href="#">Download ID card</a>
+          <a class="btn main" href="LoginFront.html">Continue to login →</a>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Front-end only: this file just moves between steps. Add your Python (backend) calls where marked BACKEND.
+      const $ = (s) => document.querySelector(s);
+
+      // Show one step and update the step bar
+      function go(n) {
+        document.querySelectorAll(".step").forEach((el, i) => el.classList.toggle("on", i + 1 === n));
+        document.querySelectorAll("#steps div").forEach((el, i) => el.classList.toggle("on", i < n));
+      }
+
+      // Step 1: choose a role, then show only the fields for that role
+      document.querySelectorAll("[data-role]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const role = b.dataset.role;
+          $("#role-input").value = role;
+          $("#details-title").textContent = role + " details";
+          document
+            .querySelectorAll(".for-student")
+            .forEach((el) => el.classList.toggle("hide", role !== "Student"));
+          document
+            .querySelectorAll(".for-faculty")
+            .forEach((el) => el.classList.toggle("hide", role !== "Faculty"));
+          go(2);
+        })
+      );
+
+      // Back buttons
+      document
+        .querySelectorAll("[data-go]")
+        .forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.go))));
+
+      // Step 2: details submitted
+      $("#details-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        // BACKEND: send new FormData(e.target) to Python, show any error in #details-error, then send the email code
+        go(3);
+      });
+
+      // Step 3: code submitted
+      $("#verify-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        // BACKEND: send the code to Python; it returns the new ID. Then fill the values below.
+        // $("#user-name").textContent = ...; $("#user-role").textContent = ...; $("#generated-id").textContent = ...;
+        // $("#download-card").href = ...;
+        go(4);
+      });
+
+      // Step 4: copy the shown ID
+      $("#copy-id").addEventListener("click", () =>
+        navigator.clipboard?.writeText($("#generated-id").textContent)
+      );
+
+      // Hide student/faculty fields until a role is chosen
+      document.querySelectorAll(".for-student, .for-faculty").forEach((el) => el.classList.add("hide"));
+    </script>
+  </body>
+</html>
